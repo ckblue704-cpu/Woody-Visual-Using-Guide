@@ -2,15 +2,15 @@
 
 **WoodyVisual** is a web resource for exploring gene expression in the developing wood of several woody plants. It is designed for plant researchers, students, and anyone who wants a guided way to look at cells, genes, and public datasets.
 
-[Open WoodyVisual](https://festival-openings-manufacturer-artistic.trycloudflare.com/). This preview link may change when the site restarts.
+[Open WoodyVisual](https://apollo-undergraduate-usb-journalism.trycloudflare.com/). This preview link may change when the site restarts.
 
 ## Try your first gene query
 
 Use this example to see where a gene is expressed in *Populus trichocarpa* (`Ptr`). You can follow it even if you do not have a gene ID of your own.
 
-1. On WoodyVisual, open **Analysis Tools → Single-Species**.
-2. Under **Select a Species**, choose **Populus trichocarpa (Ptr)**. Leave **All Subgroups** and **Gene mode** selected.
-3. When the gene list is ready, open **Select Gene(s)**, search for `Potri.010G193100.v4.1`, and click the matching entry to select it. Click outside the dropdown to close it.
+1. On WoodyVisual, open **Analyze → Single-Species**.
+2. In the **Query** panel, choose **Populus trichocarpa (Ptr)** under **Species**. Leave **Cells** set to **All cell types** and **Query by** set to **Gene**.
+3. When the gene list is ready, open the dropdown under **Genes**, search for `Potri.010G193100.v4.1`, and click the matching entry to select it. Click outside the dropdown to close it.
 4. Click **Plot Graphs**. In the **UMAP** tab, the left map shows cell types and the right map shows expression of the selected gene. Each dot is one cell. On the right, stronger colour indicates higher expression and grey indicates zero detected expression.
 5. Open **Data Table → Download CSV** to save the results of this query.
 
@@ -23,11 +23,12 @@ See [Single-Species](#3-single-species) for the other plot types and settings.
 | If you want to... | Start here | Then go to... |
 |---|---|---|
 | See where one gene is expressed | [Single-Species](#3-single-species) | **Data Table → Download CSV** to save your results. |
-| See cell counts and cluster marker genes | [Clusters (Cell Counts and DEGs)](#2-clusters-cell-counts-and-degs) | **Single-Species** to check a marker gene. |
+| See cell counts and cluster marker genes | [Clusters & DEGs](#2-clusters-and-degs) | **Single-Species** to check a marker gene. |
 | Compare related genes between species | [OG Table](#7-og-table) | **Multi-Species** to plot the group. |
 | Compare normal, tension, and opposite xylem | [Ptr Multi-Condition](#5-ptr-multi-condition) | **Download** to look up sample details. |
 | Compare single-cell profiles with LCM reference profiles | [LCM Correlation](#6-lcm-correlation) | **Data Table** to see the correlation values. |
-| Start from wood cell-wall genes | [SCW Biosynthesis Genes](#8-scw-biosynthesis-genes) | **Single-Species** to plot a gene from the list. |
+| Start from wood cell-wall genes | [SCW Genes](#8-scw-biosynthesis-genes) | **Single-Species** to plot a gene from the list. |
+| Find genes discussed in the source papers | [Candidate Markers (Review)](#10-candidate-markers-review) | Check the source, then plot the Gene ID. |
 | Find a public dataset or accession number | [Download](#9-download) | **Raw Data** or **Processed Data** for the sample you want. |
 
 ---
@@ -62,15 +63,18 @@ The Home page introduces the database and the species it contains. Use it to dec
 ### How to use it
 
 1. Read the short introduction and check the available species.
-2. Open **Analysis Tools** in the top menu for **Single-Species**, **Multi-Species**, or **Ptr Multi-Condition**. The other tools are linked directly from the top menu.
+2. Open **Browse** for **Clusters & DEGs**, **OG Table**, **SCW Genes**, or **Candidate Markers** (marked **Review**).
+3. Open **Analyze** for **Single-Species**, **Multi-Species**, **Ptr Multi-Condition**, or **LCM Correlation**. **Download** is a separate link in the top menu.
+
+The three gene-expression analysis pages use a **Query** panel. After plotting, the panel may collapse to a summary bar. Click its arrow to reopen the settings, change your selections, and plot again.
 
 The species listed on Home are *Populus trichocarpa* (`Ptr`), *Eucalyptus grandis* (`Egr`), *Liriodendron chinense* (`Lch`), *Trochodendron aralioides* (`Tar`), and *Populus alba* var. *pyramidalis* (`Pal`). Tung et al. (2023) profiled the first four species and included published `Pal` data in additional comparisons.
 
 ---
 
-## 2. Clusters (Cell Counts and DEGs)
+## 2. Clusters and DEGs
 
-Use **Clusters** to see how many cells are assigned to each lineage and cluster, and to look up marker genes for individual clusters.
+Open **Browse → Clusters & DEGs** to see how many cells are assigned to each lineage and cluster, and to look up marker genes for individual clusters.
 
 ![Cluster cell counts and marker genes for the Ptr fusiform organizer](img/clusters.jpg)
 
@@ -97,9 +101,9 @@ Single-Species shows expression of selected genes or ortholog groups in one spec
 
 ### Step-by-step
 
-1. Under **Select a Species**, choose your plant. For example, choose `Ptr` for *Populus trichocarpa*.
-2. Keep **All Subgroups** for an overview. To limit the analysis, click **Specific Subgroup(s)** and choose the cell groups in the dropdown.
-3. Choose **Gene mode** for a Gene ID or **Ortholog Group mode** for an OG ID. Wait for the list to load, then open the selector, search for the ID, and click the matching entry. For a versioned Gene ID such as `Potri.010G193100.v4.1`, you can leave off the `.v4.1` suffix when searching.
+1. Open **Analyze → Single-Species**. In **Query**, choose your plant under **Species**, such as `Ptr` for *Populus trichocarpa*.
+2. Under **Cells**, keep **All cell types** for an overview. To focus on selected groups, click **Choose…** and select them under **Cell types**.
+3. Under **Query by**, choose **Gene** or **Ortholog group**. Wait for the list, then open the target dropdown, search for the ID, and select the matching entry. You can leave off the version suffix when searching for a Gene ID such as `Potri.010G193100.v4.1`. Close the dropdown before plotting.
 4. Click **Plot Graphs**. When you select multiple genes or OGs, the plot uses their summed expression per cell.
 5. Open **UMAP**, **Violin & Box Plots**, or **Data Table** to see the corresponding results.
 
@@ -112,12 +116,12 @@ Single-Species shows expression of selected genes or ortholog groups in one spec
 ### Useful tips
 
 - Start with **Raw UMI** and **All** cells to see the full distribution. **Normalized** adjusts for sequencing depth and excludes cells without a normalization factor. **Expressing only** excludes zero-expression cells from the expression view, distribution summaries, and data table.
-- The upload control accepts plain-text (`.txt`) lists of Gene IDs in **Gene mode** or OG IDs in **Ortholog Group mode**. Use one ID per line or follow the separators shown in **Upload Guide**.
+- The upload control accepts plain-text (`.txt`) lists of Gene IDs when **Query by** is **Gene**, or OG IDs when it is **Ortholog group**. Use one ID per line or follow the separators shown in **Upload Guide**.
 - Use **Export Plot** to choose the format, dimensions, resolution, and background for a plot. Format availability depends on the plot type.
 
 ### View one cell’s gene profile
 
-Click a dot in the left UMAP and choose **View full gene profile**. If you already have a barcode, scroll below the results to **Whole Transcriptome**, choose it under **Select a Cell**, and click **Plot Gene Profile**. The profile shows nonzero raw UMI counts and lets you choose how many top-expressed genes to display in the bar chart.
+Click a dot in the left UMAP and choose **View full gene profile**. If you already have a barcode, scroll below the results to **Whole Transcriptome**, choose it under **Cell barcode**, and click **Plot Gene Profile**. The profile shows nonzero raw UMI counts and lets you choose how many top-expressed genes to display in the bar chart.
 
 ---
 
@@ -129,14 +133,14 @@ Multi-Species shows the summed expression of an ortholog group across a selected
 
 ### Step-by-step
 
-1. Open **Analysis Tools → Multi-Species**. For a first run, choose `2s` under **Select Species Number** and `Ptr_Egr` under **Select Species Group**.
-2. Leave **Cell Group** set to **Select All** and **Specific Cell?** set to **No**.
-3. Under **Select Ortholog Group**, choose `OG_0` and click **Plot Graph**.
+1. Open **Analyze → Multi-Species**. In **Query**, choose `2s` under **Number of species** and `Ptr_Egr` under **Species group**.
+2. Leave **Cells** set to **All cell types** and **Specific cells** set to **No**.
+3. Under **Ortholog group**, choose `OG_0`, close the dropdown, and click **Plot Graph**.
 4. In **UMAP**, use **Highlight** to focus on `Ptr` or `Egr`. Use **Data Table → Download CSV** to save the cell-level values.
 
 Use **Raw UMI** or **Normalized** to choose how expression is displayed, and **All** or **Expressing only** to choose which cells are included in the expression results.
 
-For a narrower query, use **Subgroup of Cells** and choose the cell groups, or set **Specific Cell?** to **Yes** and choose cells under **Select Cell**. The site supports two-, three-, and four-species OG comparisons. The `5s` option is unavailable because `Pal` has no ortholog data in the site.
+For a narrower query, set **Cells** to **Choose…** and select the cell types, or set **Specific cells** to **Yes** and use the cell selector. The site supports two-, three-, and four-species OG comparisons. The `5s` option is unavailable because `Pal` has no ortholog data in the site.
 
 ### How to read the result
 
@@ -158,15 +162,17 @@ This page compares gene or OG expression across normal, tension, and opposite xy
 
 ### Step-by-step
 
-1. Open **Analysis Tools → Ptr Multi-Condition**. Under **Select Sample(s)**, choose `Normal_bio1`, `Tension_bio1`, and `Opposite_bio1` to follow the example. **Normal** is the upright control condition. The four newer normal samples (`Normal_bio2`–`Normal_bio5`) are labelled **Vertical** in [GEO GSE267159](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267159).
-2. Leave **Cell Group** set to **All Cells**. To focus on a cell type, choose **Subgroup of Cells** and use **Select Subgroup of Cells**.
-3. Under **Analysis Target**, choose **Gene**, then search for and select `Potri.010G193100.v4.1` under **Select Gene(s)**. For an OG query, choose **Ortholog Group** and select an OG instead.
+1. Open **Analyze → Ptr Multi-Condition**. In **Query → Samples**, click **N1**, **T1**, and **O1** to select `Normal_bio1`, `Tension_bio1`, and `Opposite_bio1` for the example. **Normal** is the upright control condition. The four newer normal samples (`Normal_bio2`–`Normal_bio5`) are labelled **Vertical** in [GEO GSE267159](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267159).
+2. Under **Cells**, keep **All cell types**. To focus on a cell type, click **Choose…** and select it.
+3. Under **Query by**, choose **Gene**, then search for and select `Potri.010G193100.v4.1` under **Genes**. For an OG query, choose **Ortholog group** and select an OG. Close the dropdown before plotting.
 4. Click **Plot Graph**. Open **UMAP** to see the cell-type and expression maps, or use **Data Table → Download CSV** to save the cell-level values and sample labels.
 5. Open **Box Plot (by cell)** to see the distribution across individual cells, or **Box Plot (by sample)** to compare biological replicates across conditions.
 
 ![Ptr Multi-Condition by-sample box plot for the fusiform lineage](img/ptr-multi-condition-results.jpg)
 
 ### How to read it
+
+The **Samples** controls also let you select a whole condition using its checkbox, select all 13 samples with **Select all (13)**, or reset the selection with **Clear**. The **N**, **T**, and **O** labels stand for Normal, Tension, and Opposite.
 
 The by-sample view loads all available biological replicates for the condition comparison. Each point is the mean UMI count for one cell type in one biological replicate. `Normal_bio1` (`N1` in the plots) is the earlier `Ptr` sample from Tung et al. (2023) that Hsieh et al. (2025) also included. Its GEO accession is [GSM5453537](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5453537).
 
@@ -186,7 +192,7 @@ LCM Correlation compares single-cell expression profiles from *Populus trichocar
 
 ### Step-by-step
 
-1. Open **LCM Correlation**. The current page is for *Populus trichocarpa*.
+1. Open **Analyze → LCM Correlation**. The current page is for *Populus trichocarpa*.
 2. In the **Plots** tab, compare the three maps labelled **Fiber**, **Vessel**, and **Ray**.
 3. Use each colour bar to read the correlation values. Hover over a point to see its barcode and cell type, or click it to copy the barcode.
 4. Open **Data Table** to see the **Fiber**, **Vessel**, and **Ray** values for each barcode. Use **Download CSV** to save the table.
@@ -201,13 +207,13 @@ A higher correlation indicates a closer match to that reference expression profi
 
 OG Table is the place to find related genes before making a cross-species plot. It helps you find which genes from each species belong to the same group. Tung et al. (2023) used OrthoMCL to identify orthologous groups from protein sequence similarities.
 
-[Open OG Table](https://festival-openings-manufacturer-artistic.trycloudflare.com/og-table)
+[Open OG Table](https://apollo-undergraduate-usb-journalism.trycloudflare.com/og-table)
 
 ![OG Table settings](img/og-table-setup.jpg)
 
 ### Step-by-step
 
-1. In **Select Species Number**, choose how many species you want to compare. Use `2s` for a first comparison.
+1. Open **Browse → OG Table**. In **Select Species Number**, choose how many species you want to compare. Use `2s` for a first comparison.
 2. In **Select Species Group**, choose a pair, such as `Ptr_Egr`.
 3. Click **Fetch Table** and wait for the table to appear.
 4. Read the **OrthologGroup (OG)**, **Species**, and **Mapped Genes** columns.
@@ -234,9 +240,9 @@ This page lists *Populus trichocarpa* genes associated with secondary cell wall 
 
 ### Step-by-step
 
-1. In **Gene Reference Table**, browse **Gene ID**, **Common Name**, and **Secondary Cell Wall (SCW)**. Use a column filter to narrow the list.
+1. Open **Browse → SCW Genes**. The page heading is **SCW Biosynthesis Genes**. In **Gene Reference Table**, browse **Gene ID**, **Common Name**, and **Secondary Cell Wall (SCW)**. Use a column filter to narrow the list.
 2. Note the Gene ID of a gene that interests you, such as `Potri.002G257900.v4.1` (`PtCesA4`) for cellulose.
-3. Open **Single-Species**, select `Ptr`, and plot the gene to see which cells express it.
+3. Open **Analyze → Single-Species**, select `Ptr`, and plot the gene to see which cells express it.
 4. Use **OG Table** to look up related genes in another species.
 
 ### How to read the list
@@ -269,11 +275,35 @@ Check that the species, tissue, sample condition, and data type match your quest
 
 ---
 
+## 10. Candidate Markers (Review)
+
+Open **Browse → Candidate Markers** to find genes explicitly identified by a *Populus trichocarpa* Gene ID in Tung et al. (2023) or Hsieh et al. (2025). The page heading is **候選 Marker 基因（審閱中）**, meaning “Candidate marker genes (under review)”. Its explanatory text and several column labels are currently in Chinese.
+
+![Candidate Markers review page](img/candidate-markers.jpg)
+
+### Step-by-step
+
+1. Read the introduction, then scroll to **基因清單** (gene list). Each row represents a gene and a source. A Gene ID can appear in several rows when the papers discuss it in different places.
+2. Use **Gene ID** to identify the gene. Read **論文稱呼** (term used in the paper), **function**, and **SCW** to understand its reported role.
+3. Check **出處** (source), **核對位置** (where the ID was checked), and **備註** (notes). `AF1 p.N` refers to page N of Tung’s Additional file 1, `AF2` to its Additional file 2 spreadsheet, and `Hsieh p.N` to a page of the Hsieh PDF.
+4. Take the Gene ID to **Analyze → Single-Species**, choose `Ptr`, set **Query by** to **Gene**, and plot it. For example, `Potri.002G257900` also appears in **SCW Genes** as `PtCesA4`.
+5. For genes discussed in tension or opposite xylem, use **Analyze → Ptr Multi-Condition** to examine the relevant samples.
+
+![Candidate gene IDs, reported roles and literature sources](img/candidate-markers-table.jpg)
+
+### How to read the list
+
+The **論文稱呼** column distinguishes roles such as `marker gene`, `known marker gene`, `master regulator`, `SCW biosynthesis gene`, and `up-regulated gene`. Use the role and experimental context recorded in each row. **圖中標註（非基因名）** records a figure label or genome annotation. Use **Gene ID** when selecting the gene for a query.
+
+The list is marked **Review**, and its row-level source information remains subject to checking. Consult the cited figure or text when using a gene as evidence for a cell identity or biological conclusion.
+
+---
+
 ## Common questions
 
 ### I clicked a button and no plot appeared. What should I do?
 
-Check that you selected a species, species group, or sample as required. Wait for the target list to finish loading, select a gene or OG, close any open menu, and click the plot button again. If the page reports that the list failed to load, click **Retry**.
+Reopen **Query** with its arrow if the settings are collapsed. Check that you selected a species, species group, or sample as required. Wait for the target list to finish loading, select a gene or OG, close any open menu, and click the plot button again. If the page reports that the list failed to load, click **Retry**.
 
 ### Can I say that a gene is “specific” to one cell type from one plot?
 
